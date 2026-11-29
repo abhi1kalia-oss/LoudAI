@@ -26,6 +26,12 @@ services:
         sync: false
       - key: LEGAL_ENTITY
         value: IIRA
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_LAUNCH_COUPON
+        value: LAUNCH50
       - key: PUBLIC_URL
         sync: false
       - key: ADMIN_KEY
