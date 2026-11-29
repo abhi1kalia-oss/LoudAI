@@ -1,0 +1,38 @@
+# Render Blueprint for Loudnote. In Render: New → Blueprint → pick the LoudAI repo.
+# The build unpacks loudnote-github-upload.zip, installs and builds.
+services:
+  - type: web
+    name: loudnote
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npx --yes extract-zip loudnote-github-upload.zip "$(pwd)" && npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: loudnote-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: LEGAL_ENTITY
+        value: IIRA
+      - key: PUBLIC_URL
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: SUPPORT_EMAIL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
